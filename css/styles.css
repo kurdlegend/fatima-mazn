@@ -108,6 +108,10 @@ body.stage-invitation {
   flex-wrap: wrap;
 }
 
+body.stage-door .top-controls {
+  display: none;
+}
+
 .glass-pill {
   display: inline-flex;
   align-items: center;

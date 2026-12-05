@@ -41,7 +41,6 @@
 
     const luxuryEnvelope = document.getElementById('luxuryEnvelope');
     const envelopeLockBtn = document.getElementById('envelopeLockBtn');
-    const envelopeInstruction = document.getElementById('envelopeInstruction');
 
     const btnSoundToggle = document.getElementById('btnSoundToggle');
     const soundIcon = document.getElementById('soundIcon');
@@ -163,7 +162,6 @@
       window.SoundEngine.playLockOpen();
       envelopeLockBtn.classList.add('is-unlocked');
       luxuryEnvelope.classList.add('is-opening');
-      envelopeInstruction.textContent = 'نامەی پیرۆز دەکرێتەوە...';
 
       const lockRect = envelopeLockBtn.getBoundingClientRect();
       butterflyEngine.burstFrom(
