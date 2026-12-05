@@ -176,7 +176,7 @@
         const empty = document.createElement('p');
         empty.className = 'wish-empty-state';
         empty.textContent =
-          'هێشتا هیچ پیرۆزباییەک تۆمار نەکراوە — یەکەم کەس بە کە پیرۆزبایی بۆ مازن و فاتیمە بنێریت 🦋';
+          'هێشتا هیچ پیرۆزباییەک تۆمار نەکراوە — یەکەم کەس بە کە پیرۆزبایی بۆ مازن و فاطمه بنێریت 🦋';
         this.listEl.appendChild(empty);
         return;
       }

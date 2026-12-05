@@ -29,11 +29,12 @@
       }
 
       this._resize();
+      this.canvas.style.display = 'none';
       window.addEventListener('resize', () => this._resize());
     }
 
     _resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      const dpr = this.width < 760 ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
       this.width = window.innerWidth;
       this.height = window.innerHeight;
       this.canvas.width = Math.floor(this.width * dpr);
@@ -46,6 +47,7 @@
     setIntensity(value) {
       this.targetIntensity = Math.max(0, Math.min(1.0, value));
       if (this.targetIntensity > 0.01 && !this.running) {
+        this.canvas.style.display = 'block';
         this.running = true;
         this._frame();
       }
@@ -62,6 +64,7 @@
       if (this.intensity <= 0.005 && this.targetIntensity <= 0.005) {
         this.intensity = 0;
         this.running = false;
+        this.canvas.style.display = 'none';
         return;
       }
 

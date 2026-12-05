@@ -268,15 +268,17 @@
       ctx.save();
       ctx.globalAlpha = this.opacity;
 
-      // 1. Cast airy altitude shadow via cached sprite
-      ctx.save();
-      ctx.translate(this.x + this.altitude * 0.42, this.y + this.altitude * 0.58);
-      ctx.rotate(this.heading);
-      ctx.scale(scale * wingScaleX * 0.9, scale * 0.9);
-      ctx.drawImage(shadowImg, -10, -85);
-      ctx.scale(-1, 1);
-      ctx.drawImage(shadowImg, -10, -85);
-      ctx.restore();
+      // 1. Cast airy altitude shadow on desktop (skipped on mobile for 60fps performance)
+      if (this.w >= 760) {
+        ctx.save();
+        ctx.translate(this.x + this.altitude * 0.42, this.y + this.altitude * 0.58);
+        ctx.rotate(this.heading);
+        ctx.scale(scale * wingScaleX * 0.9, scale * 0.9);
+        ctx.drawImage(shadowImg, -10, -85);
+        ctx.scale(-1, 1);
+        ctx.drawImage(shadowImg, -10, -85);
+        ctx.restore();
+      }
 
       // 2. Main Butterfly Wings & Body
       ctx.translate(this.x, this.y + bodyBob);
@@ -395,8 +397,9 @@
     }
 
     _resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      this.width = window.innerWidth;
+      const vw = window.innerWidth;
+      const dpr = vw < 760 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+      this.width = vw;
       this.height = window.innerHeight;
       this.canvas.width = Math.floor(this.width * dpr);
       this.canvas.height = Math.floor(this.height * dpr);

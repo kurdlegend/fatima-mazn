@@ -20,14 +20,8 @@
   function updateArchStageScale() {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    // Keep the stone archway, both lanterns, and carved double doors clearly visible on all screens
-    let scale;
-    if (vw >= 760) {
-      scale = Math.max(vw / 1376, vh / 768);
-    } else {
-      // On narrow mobile portrait, fit both hanging brass lanterns & pillars comfortably in view
-      scale = Math.max(vw / 780, (vh / 768) * 0.56);
-    }
+    // Always fill 100% of screen width & height cleanly with zero black bars on any device
+    const scale = Math.max(vw / 1376, vh / 768);
     document.documentElement.style.setProperty('--arch-scale', scale.toFixed(4));
   }
 
@@ -60,7 +54,8 @@
     const butterflyEngine = new window.ButterflyEngine(
       document.getElementById('butterflyCanvas')
     );
-    butterflyEngine.init(8, 34);
+    const isMobile = window.innerWidth < 760;
+    butterflyEngine.init(isMobile ? 5 : 7, isMobile ? 16 : 26);
 
     // State
     let knockCount = 0;
@@ -272,7 +267,7 @@
     gcalBtn.href = window.InvitationCalendar.getGoogleCalendarUrl();
 
     document.getElementById('btnCopyAddress').addEventListener('click', () => {
-      const addressText = 'هەولێر — هۆڵی شاهان (ئاهەنگی مارەبڕین و ختۆبەی مازن & فاتیمە، ١١/١٢/٢٠٢٦ کاتژمێر ٦:٣٠ی ئێوارە)';
+      const addressText = 'هەولێر — هۆڵی شاهان (ئاهەنگی مارەبڕین و ختۆبەی مازن & فاطمه، ١١/١٢/٢٠٢٦ کاتژمێر ٦:٣٠ی ئێوارە)';
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(addressText).then(
           () => showToast('ناونیشان کۆپی کرا 📋'),
@@ -373,8 +368,8 @@
     // ---------- Share Invitation ----------
     document.getElementById('btnShareInvite').addEventListener('click', async () => {
       const shareData = {
-        title: 'بانگێشتنامەی مازن و فاتیمە',
-        text: 'بەخێربێن بۆ ئاهەنگی مارەبڕین و ختۆبەی مازن و فاتیمە — هەینی ١١ی کانوونی یەکەمی ٢٠٢٦ کاتژمێر ٦:٣٠ی ئێوارە لە هۆڵی شاهان، هەولێر.',
+        title: 'بانگێشتنامەی مازن و فاطمه',
+        text: 'بەخێربێن بۆ ئاهەنگی مارەبڕین و ختۆبەی مازن و فاطمه — هەینی ١١ی کانوونی یەکەمی ٢٠٢٦ کاتژمێر ٦:٣٠ی ئێوارە لە هۆڵی شاهان، هەولێر.',
         url: window.location.href,
       };
       if (navigator.share) {

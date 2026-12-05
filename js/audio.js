@@ -184,7 +184,7 @@
       if (this.currentTrack === 'custom' && this.customAudio && this.customAudio._customName) {
         title = this.customAudio._customName;
       } else if (CUSTOM_SONG_URL && this.currentTrack === 'custom') {
-        title = 'گۆرانی تایبەتی مازن & فاتیمە';
+        title = 'گۆرانی تایبەتی مازن & فاطمه';
       } else {
         title = (TRACKS[this.currentTrack] || TRACKS['sozi-dil']).title;
       }

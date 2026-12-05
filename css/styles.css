@@ -115,9 +115,7 @@ body.stage-invitation {
   padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid rgba(255, 232, 179, 0.38);
-  background: rgba(20, 16, 14, 0.56);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(20, 16, 14, 0.72);
   color: #fff6df;
   font-family: var(--font-sans);
   font-size: 0.82rem;
@@ -127,7 +125,7 @@ body.stage-invitation {
 }
 
 body.stage-invitation .glass-pill {
-  background: rgba(255, 251, 242, 0.82);
+  background: rgba(255, 251, 242, 0.92);
   color: var(--ink-dark);
   border-color: rgba(180, 130, 48, 0.35);
   box-shadow: 0 6px 20px rgba(45, 29, 9, 0.09);
@@ -223,12 +221,11 @@ body.stage-invitation .glass-pill {
   display: inline-block;
   padding: 5px 15px;
   border-radius: 999px;
-  background: rgba(20, 17, 14, 0.62);
+  background: rgba(20, 17, 14, 0.72);
   border: 1px solid rgba(235, 195, 118, 0.42);
   color: #f6d999;
   font-size: 0.78rem;
   letter-spacing: 0.02em;
-  backdrop-filter: blur(8px);
 }
 
 .caption-poetic {
@@ -679,8 +676,7 @@ body.stage-invitation .glass-pill {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 45%, rgba(255, 252, 240, 0.72) 0%, rgba(252, 238, 206, 0.52) 48%, rgba(235, 205, 152, 0.62) 100%);
-  backdrop-filter: blur(2px);
+    radial-gradient(circle at 50% 45%, rgba(255, 252, 240, 0.78) 0%, rgba(252, 238, 206, 0.6) 48%, rgba(235, 205, 152, 0.68) 100%);
 }
 
 .envelope-stage {
@@ -1092,9 +1088,7 @@ body.stage-invitation .glass-pill {
   position: relative;
   border-radius: 28px;
   padding: clamp(28px, 5vw, 52px) clamp(20px, 5vw, 48px);
-  background: rgba(255, 253, 248, 0.84);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 253, 248, 0.94);
   border: 1px solid rgba(206, 159, 76, 0.42);
   box-shadow: var(--shadow-luxury);
   overflow: hidden;
@@ -2263,8 +2257,8 @@ body.stage-invitation .glass-pill {
 
 @media (max-width: 520px) {
   .top-controls {
-    top: 10px;
-    left: 10px;
+    top: max(12px, env(safe-area-inset-top, 12px));
+    left: 12px;
   }
 
   .glass-pill {
@@ -2273,10 +2267,6 @@ body.stage-invitation .glass-pill {
   }
 
   .door-top-caption {
-    top: 52px;
-  }
-
-  .arch-stage {
-    top: 52%;
+    top: max(54px, calc(env(safe-area-inset-top, 12px) + 42px));
   }
 }
