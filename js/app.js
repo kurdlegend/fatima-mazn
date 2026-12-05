@@ -265,7 +265,7 @@
     gcalBtn.href = window.InvitationCalendar.getGoogleCalendarUrl();
 
     document.getElementById('btnCopyAddress').addEventListener('click', () => {
-      const addressText = 'هەولێر — هۆڵی شاهان (ئاهەنگی مارەبڕین و ختۆبەی مازن & فاطمه، ١١/١٢/٢٠٢٦ کاتژمێر ٦:٣٠ی ئێوارە)';
+      const addressText = 'هەولێر — هۆڵی شاهان (ئاهەنگی ختۆبەی مازن & فاطمه، ١١/١٢/٢٠٢٦ کاتژمێر ٦:٣٠ی ئێوارە)';
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(addressText).then(
           () => showToast('ناونیشان کۆپی کرا 📋'),
@@ -367,7 +367,7 @@
     document.getElementById('btnShareInvite').addEventListener('click', async () => {
       const shareData = {
         title: 'بانگێشتنامەی مازن و فاطمه',
-        text: 'بەخێربێن بۆ ئاهەنگی مارەبڕین و ختۆبەی مازن و فاطمه — هەینی ١١ی کانوونی یەکەمی ٢٠٢٦ کاتژمێر ٦:٣٠ی ئێوارە لە هۆڵی شاهان، هەولێر.',
+        text: 'بەخێربێن بۆ ئاهەنگی ختۆبەی مازن و فاطمه — هەینی ١١ی کانوونی یەکەمی ٢٠٢٦ کاتژمێر ٦:٣٠ی ئێوارە لە هۆڵی شاهان، هەولێر.',
         url: window.location.href,
       };
       if (navigator.share) {
