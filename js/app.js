@@ -304,8 +304,6 @@
     const cdPlayGlyph = document.getElementById('cdPlayGlyph');
     const cdStatusLabel = document.getElementById('cdStatusLabel');
     const trackPills = Array.from(document.querySelectorAll('.track-pill[data-track]'));
-    const btnPickLocalSong = document.getElementById('btnPickLocalSong');
-    const localSongInput = document.getElementById('localSongInput');
 
     if (keepsakeCdBtn) {
       window.SoundEngine.onCDStateChange((state) => {
@@ -344,23 +342,6 @@
           window.SoundEngine.selectCDTrack(pill.dataset.track);
         });
       });
-
-      if (btnPickLocalSong && localSongInput) {
-        btnPickLocalSong.addEventListener('click', () => localSongInput.click());
-        localSongInput.addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          if (isMuted) {
-            isMuted = false;
-            window.SoundEngine.setMuted(false);
-            btnSoundToggle.setAttribute('aria-pressed', 'false');
-            soundIcon.textContent = '🔊';
-            soundLabel.textContent = 'دەنگ کراوەیە';
-          }
-          window.SoundEngine.loadLocalAudioFile(file);
-          showToast(`گۆرانی هەڵبژێردرا: ${file.name} 🎵`);
-        });
-      }
     }
 
     // ---------- Share Invitation ----------
